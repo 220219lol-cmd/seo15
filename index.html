@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USDT 地址填错 / 转错地址怎么办（SEO15）</title>
+  <meta name="description" content="USDT 地址填错或转错地址怎么办？本页提供自检步骤、可执行处理思路、风险提示与常见FAQ，帮助用户快速判断交易状态与下一步动作。">
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="./" />
+
+  <style>
+    :root{
+      --bg:#020617;
+      --card:rgba(15,23,42,.96);
+      --line:rgba(148,163,184,.45);
+      --text:rgba(248,250,252,.96);
+      --muted:rgba(148,163,184,.92);
+      --accent:#22c55e;
+      --accent2:#38bdf8;
+      --warn:#f97316;
+      --shadow:0 20px 60px rgba(0,0,0,.65);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 12% 0%, rgba(56,189,248,.28), transparent 60%),
+        radial-gradient(900px 520px at 90% 22%, rgba(34,197,94,.22), transparent 60%),
+        linear-gradient(180deg,#020617,#020617);
+      line-height:1.75;
+    }
+    .wrap{max-width:1080px;margin:0 auto;padding:40px 18px 90px}
+    .hero{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(15,23,42,.96));
+      border-radius:22px;
+      padding:26px 22px 24px;
+      box-shadow:var(--shadow);
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 12px;border-radius:999px;
+      background:rgba(56,189,248,.18);
+      border:1px solid rgba(56,189,248,.5);
+      font-size:13px;font-weight:800;color:#7dd3fc;
+    }
+    .title{margin:14px 0 6px;font-size:30px}
+    .sub{margin:0;color:var(--muted);max-width:920px;font-size:15px}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:18px;
+      padding:18px 18px 16px;
+    }
+    .h2{margin:0 0 10px;font-size:18px}
+    .h3{margin:18px 0 8px;font-size:16px}
+    .list{margin:8px 0 0;padding-left:18px;font-size:14px}
+    .list li{margin:6px 0}
+    .note{
+      margin-top:12px;padding:12px 14px;border-radius:14px;
+      border:1px dashed rgba(34,197,94,.55);
+      background:rgba(22,163,74,.18);
+      font-size:13px;color:#bbf7d0;
+    }
+    .warn{
+      margin-top:12px;padding:12px 14px;border-radius:14px;
+      border:1px dashed rgba(249,115,22,.7);
+      background:rgba(248,113,22,.18);
+      font-size:13px;color:#fed7aa;
+    }
+    .steps{counter-reset:s;margin:10px 0 0;padding:0;list-style:none}
+    .steps li{
+      counter-increment:s;margin:10px 0;padding:12px 14px;
+      border:1px solid var(--line);border-radius:16px;
+      background:rgba(2,6,23,.35);font-size:14px;
+    }
+    .steps li:before{
+      content:"步骤 " counter(s);
+      display:inline-flex;margin-bottom:6px;
+      font-weight:900;color:var(--accent2);
+    }
+    .faq{margin-top:18px}
+    .faq h2{font-size:18px;margin:0 0 8px}
+    .faq details{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background:rgba(15,23,42,.96);
+      margin-top:8px;
+      font-size:14px;
+    }
+    .faq summary{cursor:pointer;font-weight:700}
+    .faq p{margin:8px 0 0;color:var(--muted)}
+    .foot{margin-top:20px;color:rgba(148,163,184,.9);font-size:12px;text-align:center}
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"USDT 地址填错 / 转错地址怎么办（SEO15）",
+    "description":"USDT 地址填错或转错地址怎么办？提供自检步骤、处理思路与常见FAQ。",
+    "inLanguage":"zh-CN"
+  }
+  </script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge">SEO15 · 转错地址处理指南</div>
+    <h1 class="title">USDT 地址填错 / 转错地址怎么办？</h1>
+    <p class="sub">
+      USDT 一旦上链，通常不可逆，所以“先自检、再处理”非常关键。
+      本页提供清晰的判断流程：先确认 TXID 与状态，再决定后续动作，避免反复误操作。
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 class="h2">一、先判断：是否真的“转出成功”？</h2>
+      <ul class="list">
+        <li>有 TXID：交易存在，可查询状态与接收地址</li>
+        <li>无 TXID：多半未广播/未提交成功，可先停止重复转账</li>
+        <li>Pending/Confirmed/Failed 不同状态对应不同处理方式</li>
+      </ul>
+      <div class="note">✅ 第一优先级：找到 TXID 并查状态。</div>
+    </div>
+
+    <div class="card">
+      <h2 class="h2">二、常见“地址错误”类型</h2>
+      <ul class="list">
+        <li>复制地址不完整（截断/漏字符）</li>
+        <li>粘贴时带空格或混入其他字符</li>
+        <li>地址正确但网络选错（TRC20 / ERC20 不一致）</li>
+        <li>平台要求 Memo/Tag 但未填或填错</li>
+      </ul>
+      <div class="warn">⚠️ 网络选错与地址错误的表现可能很像。</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2 class="h2">三、标准自检与处理步骤（按顺序）</h2>
+    <ol class="steps">
+      <li>立刻停止重复转账，避免扩大损失</li>
+      <li>获取 TXID，在链上确认交易是否成功（Confirmed）</li>
+      <li>核对链上显示的“接收地址”是否为你期望地址</li>
+      <li>确认网络是否一致（TRC20/ERC20）与是否需要 Memo/Tag</li>
+      <li>若转入交易所/平台：准备 TXID、时间、金额、地址信息联系支持</li>
+    </ol>
+    <div class="note">✅ 链上信息（TXID、接收地址、状态）是后续沟通的核心证据。</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2 class="h2">四、风险提示</h2>
+    <ul class="list">
+      <li>区块链交易通常不可撤销，操作前务必小额测试</li>
+      <li>任何承诺“100% 追回”的第三方服务都需要警惕</li>
+      <li>避免把私钥、助记词、验证码提供给任何人</li>
+    </ul>
+    <div class="warn">⚠️ 请优先通过官方支持渠道处理，不要轻信陌生“追回服务”。</div>
+  </div>
+
+  <div class="faq">
+    <h2>五、常见问题（FAQ）</h2>
+
+    <details>
+      <summary>转错地址还能撤回吗？</summary>
+      <p>通常不行。区块链交易不可逆，需看接收方是否能协助处理（例如交易所内部地址）。</p>
+    </details>
+
+    <details>
+      <summary>如果网络选错算不算转错地址？</summary>
+      <p>本质上属于转账参数错误的一种，处理难度较高，因此必须在转账前确认网络一致。</p>
+    </details>
+
+    <details>
+      <summary>我该准备哪些信息联系平台支持？</summary>
+      <p>建议准备：TXID、转账时间、金额、网络类型、收款地址、是否使用 Memo/Tag。</p>
+    </details>
+  </div>
+
+  <div class="foot">SEO15 · GitHub Pages｜USDT 转错地址处理指南</div>
+</div>
+</body>
+</html>
